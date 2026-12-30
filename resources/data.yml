@@ -1,0 +1,9 @@
+# SecurityUI runtime data. Managed by the plugin and the admin panel.
+banned-names: []
+banned-ips: []
+whitelist: []
+mutes: {}
+passwords: {}
+totp: {}
+alerts: []
+violations: {}

@@ -1,0 +1,88 @@
+# SecurityUI configuration
+# Language: en or fa (Persian)
+language: en
+auto-language: true
+
+login:
+  # Ask players for a password form before they can play.
+  enabled: true
+  # Seconds allowed before login.
+  timeout: 60
+  password-min-length: 4
+  # Staff members (permission security.staff) must use 2FA.
+  staff-2fa: true
+  # 3 wrong attempts = kick.
+  max-attempts: 3
+  # Ban lists (names are case-insensitive).
+  ban-list:
+    names: []
+    ips: []
+  # ASN/VPN/proxy check hook.
+  vpn-check:
+    enabled: false
+    # Use {ip} placeholder. API must return JSON like {"proxy": true}.
+    api-url: "https://example.com/vpn?ip={ip}"
+    block-on-error: false
+  # Allow only listed names when enabled.
+  whitelist:
+    enabled: false
+    names: []
+
+chat:
+  xss-filter: true
+  link-filter: true
+  # Links containing one of these strings are allowed.
+  allowed-links: []
+  blacklist:
+    - "badword1"
+    - "badword2"
+  anti-spam:
+    enabled: true
+    max-messages: 3
+    window-seconds: 5
+    mute-seconds: 30
+  command-flood:
+    enabled: true
+    max-commands: 4
+    window-seconds: 3
+    mute-seconds: 15
+
+anticheat:
+  enabled: true
+  alert-staff: true
+  # Violation counts reset after this many seconds without a flag.
+  violation-decay-seconds: 30
+  kick-after: 12
+  checks:
+    speed:
+      enabled: true
+      max-blocks-per-second: 7.5
+      max-violations: 6
+    fly:
+      enabled: true
+      max-air-seconds: 3.0
+      max-violations: 6
+    reach:
+      enabled: true
+      max-distance: 4.2
+      max-violations: 8
+    killaura:
+      enabled: true
+      max-hits-per-second: 8
+      max-angle: 120.0
+      max-violations: 8
+    nuker:
+      enabled: true
+      max-blocks-per-second: 8
+      max-distance: 5.5
+      max-violations: 6
+    scaffolding:
+      enabled: true
+      max-blocks-per-second: 7
+      max-distance: 5.5
+      max-violations: 6
+    fastbreak:
+      enabled: true
+      min-break-millis: 25
+      max-blocks-per-second: 4
+      max-violations: 6

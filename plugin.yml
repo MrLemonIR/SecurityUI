@@ -1,0 +1,30 @@
+name: SecurityUI
+main: MrLemonIR\SecurityUI\SecurityPlugin
+version: 1.0.0
+api: 5.0.0
+author: MrLemonIR
+description: UI-driven security suite: anti-cheat, login/2FA, chat filter and admin panel
+website: https://github.com/MrLemonIR/SecurityUI
+depend:
+  - FormAPI
+
+commands:
+  security:
+    description: Security main command and admin panel
+    usage: "/security [panel|login|totp|reload]"
+    aliases:
+      - sec
+      - guard
+    permission: security.use
+    permission-message: "You do not have permission to use this command."
+
+permissions:
+  security.use:
+    description: Allows using /security
+    default: true
+  security.staff:
+    description: Staff members who must use 2FA and get cheat alerts
+    default: op
+  security.admin:
+    description: Allows using the admin panel, bans, mutes and config editor
+    default: op
