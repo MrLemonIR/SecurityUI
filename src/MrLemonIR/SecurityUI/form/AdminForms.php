@@ -167,7 +167,7 @@ final class AdminForms{
             }
             $this->openPlayerActions($player, $targetName);
         });
-        $form->setTitle($msg->text($player, 'panel.player-actions-title'));
+        $form->setTitle($msg->text($player, 'panel.player-actions-title', ['player' => $targetName]));
         $form->setContent($msg->text($player, 'panel.player-actions-content', ['player' => $targetName]));
         $form->addButton($msg->text($player, 'action.kick'));
         $form->addButton($msg->text($player, 'action.mute5'));

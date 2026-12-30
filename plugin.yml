@@ -3,7 +3,7 @@ main: MrLemonIR\SecurityUI\SecurityPlugin
 version: 1.0.0
 api: 5.0.0
 author: MrLemonIR
-description: UI-driven security suite: anti-cheat, login/2FA, chat filter and admin panel
+description: "UI-driven security suite: anti-cheat, login/2FA, chat filter and admin panel"
 website: https://github.com/MrLemonIR/SecurityUI
 depend:
   - FormAPI
